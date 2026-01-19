@@ -11,7 +11,7 @@ import jakarta.persistence.Table;
 public class Member {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
-    private long id;
+    private Long id;
     @Column(name = "name")
     private String name;
     @Column(name = "studyClass")
@@ -25,8 +25,11 @@ public class Member {
         this.studyClass = studyClass;
         this.email = email;
     }
-    public long getId() {
+    public Long getId() {
         return id;
+    }
+    public void setId(Long id) {
+        this.id = id;
     }
     public String getName() {
         return name;

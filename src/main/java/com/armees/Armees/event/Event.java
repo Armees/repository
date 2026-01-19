@@ -6,36 +6,39 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+
+import java.time.LocalDateTime;
+
 @Entity
 @Table(name = "events")
 public class Event {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
-    private long id;
+    private Long id;
     @Column(name = "date")
-    private String date;
+    private LocalDateTime datetime;
     @Column(name = "title")
     private String title;
     @Column(name = "description")
     private String description;
     @Column(name = "clubId")
-    private long clubId;
+    private Long clubId;
     public Event() {
     }
-    public Event(String date, String title, String description, long clubId) {
-        this.date = date;
+    public Event(LocalDateTime date, String title, String description, Long clubId) {
+        this.datetime = date;
         this.title = title;
         this.description = description;
         this.clubId=clubId;
     }
-    public long getId() {
+    public Long getId() {
         return id;
     }
-    public String getDate() {
-        return date;
+    public LocalDateTime getDate() {
+        return datetime;
     }
-    public void setDate(String date) {
-        this.date = date;
+    public void setDate(LocalDateTime date) {
+        this.datetime = date;
     }
     public String getTitle() {
         return title;
@@ -50,17 +53,17 @@ public class Event {
         this.description = description;
     }
 
-    public void setClubId(long clubId) {
+    public void setClubId(Long clubId) {
         this.clubId = clubId;
     }
 
-    public long getClubId() {
+    public Long getClubId() {
         return clubId;
     }
 
     @Override
     public String toString() {
-        return "Event [id=" + id + ", date=" + date + ", title=" +
+        return "Event [id=" + id + ", date=" + datetime + ", title=" +
                 title + ", description=" + description + ", clubId=" + clubId +"]";
     }
 }

@@ -1,20 +1,22 @@
 package com.armees.Armees.attendance;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
+
 @Entity
 @Table(name = "attendances")
 public class Attendance {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    private Long id;
     @Column(name = "eventId")
-    private String eventId;
+    private Long eventId;
     @Column(name = "memberId")
-    private String memberId;
+    private Long memberId;
     @Column(name = "published")
     private String status ;
     public Attendance() {
     }
-    public Attendance(String eventId, String memberId, String status) {
+    public Attendance(Long eventId, Long memberId, String status) {
         this.eventId = eventId;
         this.memberId = memberId;
         this.status = status;
@@ -23,24 +25,19 @@ public class Attendance {
     public void setStatus(String status) {
         this.status = status;
     }
-
-    public void setMemberId(String memberId) {
+    public void setMemberId(Long memberId) {
         this.memberId = memberId;
     }
-
-    public void setEventId(String eventId) {
+    public void setEventId(Long eventId) {
         this.eventId = eventId;
     }
-
     public String getStatus() {
         return status;
     }
-
-    public String getMemberId() {
+    public Long getMemberId() {
         return memberId;
     }
-
-    public String getEventId() {
+    public Long getEventId() {
         return eventId;
     }
 
