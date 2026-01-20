@@ -1,4 +1,4 @@
-package com.armees.Armees.event;
+package com.armees.Armees.HW.event;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 

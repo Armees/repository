@@ -1,4 +1,4 @@
-package com.armees.Armees.Member;
+package com.armees.Armees.HW.Member;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

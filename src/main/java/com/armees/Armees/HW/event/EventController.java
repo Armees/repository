@@ -1,9 +1,9 @@
-package com.armees.Armees.event;
+package com.armees.Armees.HW.event;
 
-import com.armees.Armees.attendance.Attendance;
-import com.armees.Armees.attendance.AttendanceRepository;
-import com.armees.Armees.club.Club;
-import com.armees.Armees.club.ClubRepository;
+import com.armees.Armees.HW.attendance.Attendance;
+import com.armees.Armees.HW.attendance.AttendanceRepository;
+import com.armees.Armees.HW.club.Club;
+import com.armees.Armees.HW.club.ClubRepository;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.*;
 

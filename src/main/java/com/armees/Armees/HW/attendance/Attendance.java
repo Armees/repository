@@ -1,4 +1,4 @@
-package com.armees.Armees.attendance;
+package com.armees.Armees.HW.attendance;
 
 import jakarta.persistence.*;
 

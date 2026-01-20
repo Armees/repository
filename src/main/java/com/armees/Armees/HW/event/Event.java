@@ -1,4 +1,4 @@
-package com.armees.Armees.club;
+package com.armees.Armees.HW.event;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -6,28 +6,39 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+
+import java.time.LocalDateTime;
+
 @Entity
-@Table(name = "clubs")
-public class Club {
+@Table(name = "events")
+public class Event {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
+    @Column(name = "date")
+    private LocalDateTime datetime;
     @Column(name = "title")
     private String title;
     @Column(name = "description")
     private String description;
-
-    public Club() {
+    @Column(name = "clubId")
+    private Long clubId;
+    public Event() {
     }
-    public Club(String title, String description) {
+    public Event(LocalDateTime date, String title, String description, Long clubId) {
+        this.datetime = date;
         this.title = title;
         this.description = description;
+        this.clubId=clubId;
     }
     public Long getId() {
         return id;
     }
-    public void setId(Long id) {
-        this.id = id;
+    public LocalDateTime getDate() {
+        return datetime;
+    }
+    public void setDate(LocalDateTime date) {
+        this.datetime = date;
     }
     public String getTitle() {
         return title;
@@ -42,8 +53,17 @@ public class Club {
         this.description = description;
     }
 
+    public void setClubId(Long clubId) {
+        this.clubId = clubId;
+    }
+
+    public Long getClubId() {
+        return clubId;
+    }
+
     @Override
     public String toString() {
-        return "Club [id=" + id + ", title=" + title + ", desc=" + description + "]";
+        return "Event [id=" + id + ", date=" + datetime + ", title=" +
+                title + ", description=" + description + ", clubId=" + clubId +"]";
     }
 }

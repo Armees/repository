@@ -1,5 +1,4 @@
-package com.armees.Armees.club;
-
+package com.armees.Armees.HW.club;
 
 import org.springframework.web.bind.annotation.*;
 
